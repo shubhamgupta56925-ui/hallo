@@ -1,0 +1,6 @@
+{
+  "name": "शाही विवाह निमंत्रण — आर्यन एवं काव्या",
+  "description": "रॉयल मिडनाइट नेवी, आइवरी और एंटीक गोल्ड थीम में इंटरैक्टिव हिंदी डिजिटल वेडिंग इनविटेशन वेब ऐप।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

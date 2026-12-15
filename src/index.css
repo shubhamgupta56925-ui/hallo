@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Tiro Devanagari Hindi", "Cormorant Garamond", Georgia, serif;
+  --font-latin: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-navy-950: #050a17;
+  --color-navy-900: #070e1f;
+  --color-navy-850: #0c1730;
+  --color-navy-800: #112042;
+  --color-ivory: #f7f1e3;
+  --color-ivory-muted: #d9cfb8;
+  --color-gold-300: #f3df9e;
+  --color-gold-400: #e2c16b;
+  --color-gold-500: #cfa346;
+  --color-gold-600: #a67c2e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #070e1f;
+    color: #f7f1e3;
+  }
+
+  h1, h2, h3, .font-royal {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-latin {
+    font-family: var(--font-latin);
+  }
+}
+
+/* Brushed antique gold metallic text & fills */
+.text-gold-metallic {
+  background: linear-gradient(
+    125deg,
+    #f9e8b2 0%,
+    #ddb75f 32%,
+    #b58832 56%,
+    #f1d88a 82%,
+    #c69a3c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-metallic {
+  background: linear-gradient(
+    135deg,
+    #f2da8e 0%,
+    #d4aa4c 42%,
+    #a97e2c 76%,
+    #e5c670 100%
+  );
+}
+
+.bg-velvet-navy {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(28, 49, 98, 0.55) 0%, rgba(7, 14, 31, 0.96) 65%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    #060d1e;
+}
+
+/* Calligraphy stroke reveal animation */
+@keyframes strokeReveal {
+  0% {
+    stroke-dashoffset: 650;
+    fill-opacity: 0;
+  }
+  72% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+.animate-calligraphy {
+  stroke-dasharray: 650;
+  stroke-dashoffset: 650;
+  animation: strokeReveal 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Mechanical split-flap flip animation */
+@keyframes flipDownTop {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flipDownBottom {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.flip-top-leaf {
+  transform-origin: bottom center;
+  animation: flipDownTop 0.28s ease-in forwards;
+}
+
+.flip-bottom-leaf {
+  transform-origin: top center;
+  animation: flipDownBottom 0.28s 0.26s ease-out forwards;
+}
+
+/* Pulsing gold heart pin ring on map */
+@keyframes heartPulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-heart-pulse {
+  animation: heartPulseRing 2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+/* Animated Wedding Date metallic shimmer & sacred mandala halo */
+@keyframes goldDateShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #c69a3c 15%,
+    #f9e8b2 38%,
+    #fff8dc 50%,
+    #ddb75f 64%,
+    #b58832 85%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldDateShimmer 4.2s linear infinite;
+}
+
+@keyframes slowMandalaSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-mandala-slow {
+  animation: slowMandalaSpin 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-calligraphy {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+  .flip-top-leaf,
+  .flip-bottom-leaf,
+  .animate-heart-pulse,
+  .text-gold-shimmer,
+  .animate-mandala-slow {
+    animation: none;
+  }
+}
